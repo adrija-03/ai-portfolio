@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 
 class Personal_Info(BaseModel):
@@ -32,7 +32,7 @@ class Experience(BaseModel):
     end_date: str
     location: str
     responsibilities: list[str]
-    impact: list[str]
+    impact: list[str] = Field(default_factory=list)
     technologies: list[str]
 
 
